@@ -1,5 +1,19 @@
+@font-face {
+    font-family: "Morabba";
+    src: url("../fonts/morabba.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "IranSans";
+    src: url("../fonts/iransans.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
 h1 {
-    font-family: Morabba;
+    font-family: "Morabba";
     font-size: 75px;
     color: #01497c;
     margin-bottom: 0;
