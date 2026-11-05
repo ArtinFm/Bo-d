@@ -1,0 +1,17 @@
+h1 {
+    font-family: Morabba;
+    font-size: 75px;
+    color: #01497c;
+    margin-bottom: 0;
+}
+
+p {
+    font-family: IranSansXFANum;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.first-section {
+    margin-right: 5%;
+    margin-left: 5%;
+}
