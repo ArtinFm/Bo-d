@@ -120,34 +120,122 @@ p {
 }
 
 
-/*
-    Hero decoration
-*/
+
+/* 3D Cube Container */
 
 .hero-decoration {
-    width: 300px;
-    height: 300px;
+    width: 400px;
+    height: 400px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: linear-gradient(135deg, #01497c, #1688c5);
-    border-radius: 65px;
-
-    transform: rotate(-8deg);
-
-    box-shadow: 0 30px 70px #01497c35;
+    perspective: 900px;
 }
 
+/* Cube */
+
 .cube {
-    color: white;
-    font-family: "Morabba";
-    font-size: 150px;
+    position: relative;
 
-    transform: rotate(8deg);
+    width: 220px;
+    height: 220px;
 
-    text-shadow: 8px 8px 0 #ffffff30;
+    transform-style: preserve-3d;
+
+    animation: rotateCube 18s infinite linear;
+}
+
+/* All faces */
+
+.face {
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border: 1px solid #65c4f5;
+
+    background: linear-gradient(
+        135deg,
+        #1688c5,
+        #01497c
+    );
+
+    backface-visibility: hidden;
+}
+
+/* Front */
+
+.front {
+    transform: translateZ(110px);
+    background: linear-gradient(135deg, #39a9e5, #0872b1);
+}
+
+/* Back */
+
+.back {
+    transform: rotateY(180deg) translateZ(110px);
+    background: #01497c;
+}
+
+/* Right */
+
+.right {
+    transform: rotateY(90deg) translateZ(110px);
+    background: linear-gradient(135deg, #0872b1, #01385f);
+}
+
+/* Left */
+
+.left {
+    transform: rotateY(-90deg) translateZ(110px);
+    background: linear-gradient(135deg, #1688c5, #01497c);
+}
+
+/* Top */
+
+.top {
+    transform: rotateX(90deg) translateZ(110px);
+    background: linear-gradient(135deg, #75cef8, #1688c5);
+}
+
+/* Bottom */
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(110px);
+    background: #01385f;
+}
+
+/* Animation */
+
+@keyframes rotateCube {
+    from {
+        transform: rotateX(-25deg) rotateY(0deg);
+    }
+
+    to {
+        transform: rotateX(335deg) rotateY(360deg);
+    }
+}
+
+/* Floating */
+
+.hero-decoration .cube {
+    animation:
+        rotateCube 18s linear infinite,
+        floatCube 5s ease-in-out infinite;
+}
+
+@keyframes floatCube {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -12px;
+    }
 }
 
 
@@ -226,7 +314,6 @@ p {
 
 .third-section h1 {
     font-size: 40px;
-    margin-top: 20px;
     margin-bottom: 40px;
 }
 
@@ -341,8 +428,8 @@ footer {
     }
 
     .hero-decoration {
-        width: 200px;
-        height: 200px;
+        width: 450px;
+        height: 450px;
 
         border-radius: 45px;
     }
