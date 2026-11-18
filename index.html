@@ -6,11 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="static/css/index.css">
+    <link rel="stylesheet" href="static/css/header.css">
 
     <title>Bo'd | بُعد</title>
 </head>
 
 <body>
+
+    <div id="header-placeholder"></div>
+
+    <script>
+        fetch('./templates/header.html')
+            .then(res => {
+                if (!res.ok) throw new Error('Header not found: ' + res.status);
+                return res.text();
+            })
+            .then(html => {
+                document.getElementById('header-placeholder').innerHTML = html;
+            })
+            .catch(err => console.error('Header load failed:', err));
+    </script>
 
     <section class="first-section">
 
