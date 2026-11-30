@@ -11,16 +11,15 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color("white");
 
 // Lights
-const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
+const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
 directionalLight.position.set(1,2,3);
 scene.add(directionalLight);
 
-
 // Load
-loadModel(scene);
+loadModel(scene, file);
 
 // Sizes
 const sizes = {
@@ -39,6 +38,7 @@ const renderer = new THREE.WebGLRenderer({
   canvas: canvas,
 });
 renderer.setSize(sizes.width, sizes.height);
+renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.render(scene, camera);
 
 // Controls
