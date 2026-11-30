@@ -2,6 +2,7 @@ import "../static/css/index.css";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { loadModel } from "./loader.js";
+import { file } from "./upload.js"
 
 // Canvas
 const canvas = document.querySelector("canvas.webgl");
